@@ -1,0 +1,634 @@
+{
+  "info": {
+    "name": "Menu Management API",
+    "description": "Complete API collection for managing hierarchical menu structure with Categories, Sub-Categories, and Items",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "subCategoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "itemId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Beverages\",\n  \"image\": \"https://example.com/images/beverages.jpg\",\n  \"description\": \"Hot and cold drinks including coffee, tea, and juices\",\n  \"taxApplicability\": true,\n  \"tax\": 5,\n  \"taxType\": \"percentage\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            },
+            "description": "Creates a new menu category with tax settings"
+          },
+          "response": [
+            {
+              "name": "Success Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Beverages\",\n  \"image\": \"https://example.com/images/beverages.jpg\",\n  \"description\": \"Hot and cold drinks including coffee, tea, and juices\",\n  \"taxApplicability\": true,\n  \"tax\": 5,\n  \"taxType\": \"percentage\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/categories",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["categories"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"507f1f77bcf86cd799439011\",\n    \"name\": \"Beverages\",\n    \"image\": \"https://example.com/images/beverages.jpg\",\n    \"description\": \"Hot and cold drinks including coffee, tea, and juices\",\n    \"taxApplicability\": true,\n    \"tax\": 5,\n    \"taxType\": \"percentage\",\n    \"createdAt\": \"2024-01-01T00:00:00.000Z\",\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            },
+            "description": "Retrieves all categories in the menu"
+          },
+          "response": [
+            {
+              "name": "Success Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categories",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["categories"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 3,\n  \"data\": [\n    {\n      \"_id\": \"507f1f77bcf86cd799439011\",\n      \"name\": \"Beverages\",\n      \"image\": \"https://example.com/images/beverages.jpg\",\n      \"description\": \"Hot and cold drinks\",\n      \"taxApplicability\": true,\n      \"tax\": 5,\n      \"taxType\": \"percentage\"\n    },\n    {\n      \"_id\": \"507f1f77bcf86cd799439012\",\n      \"name\": \"Food\",\n      \"image\": \"https://example.com/images/food.jpg\",\n      \"description\": \"Main course and appetizers\",\n      \"taxApplicability\": true,\n      \"tax\": 8,\n      \"taxType\": \"percentage\"\n    },\n    {\n      \"_id\": \"507f1f77bcf86cd799439013\",\n      \"name\": \"Desserts\",\n      \"image\": \"https://example.com/images/desserts.jpg\",\n      \"description\": \"Sweet treats and pastries\",\n      \"taxApplicability\": false,\n      \"tax\": 0,\n      \"taxType\": \"none\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "{{categoryId}}"]
+            },
+            "description": "Get a specific category by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Category by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/Beverages",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "Beverages"]
+            },
+            "description": "Get a specific category by its name"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Refreshing hot and cold beverages\",\n  \"tax\": 6,\n  \"taxType\": \"percentage\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "{{categoryId}}"]
+            },
+            "description": "Update an existing category (partial updates allowed)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sub-Categories",
+      "item": [
+        {
+          "name": "Create Sub-Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hot Coffee\",\n  \"image\": \"https://example.com/images/hot-coffee.jpg\",\n  \"description\": \"Freshly brewed hot coffee varieties\",\n  \"categoryId\": \"507f1f77bcf86cd799439011\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories"]
+            },
+            "description": "Creates a sub-category under a category. Tax settings inherit from parent category if not provided."
+          },
+          "response": [
+            {
+              "name": "Success Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Hot Coffee\",\n  \"image\": \"https://example.com/images/hot-coffee.jpg\",\n  \"description\": \"Freshly brewed hot coffee varieties\",\n  \"categoryId\": \"507f1f77bcf86cd799439011\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/subcategories",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["subcategories"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"507f1f77bcf86cd799439014\",\n    \"name\": \"Hot Coffee\",\n    \"image\": \"https://example.com/images/hot-coffee.jpg\",\n    \"description\": \"Freshly brewed hot coffee varieties\",\n    \"categoryId\": \"507f1f77bcf86cd799439011\",\n    \"taxApplicability\": true,\n    \"tax\": 5,\n    \"taxType\": \"percentage\",\n    \"createdAt\": \"2024-01-01T00:00:00.000Z\",\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Sub-Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories"]
+            },
+            "description": "Retrieves all sub-categories across all categories"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sub-Categories by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "{{categoryId}}", "subcategories"]
+            },
+            "description": "Get all sub-categories under a specific category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sub-Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/subcategories/{{subCategoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories", "{{subCategoryId}}"]
+            },
+            "description": "Get a specific sub-category by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sub-Category by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/subcategories/Hot Coffee",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories", "Hot Coffee"]
+            },
+            "description": "Get a specific sub-category by its name"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Sub-Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Premium hot coffee selections\",\n  \"taxApplicability\": true,\n  \"tax\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/subcategories/{{subCategoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories", "{{subCategoryId}}"]
+            },
+            "description": "Update an existing sub-category"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Create Item (under Sub-Category)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cappuccino\",\n  \"image\": \"https://example.com/images/cappuccino.jpg\",\n  \"description\": \"Classic Italian coffee with steamed milk foam\",\n  \"taxApplicability\": true,\n  \"tax\": 5,\n  \"baseAmount\": 150,\n  \"discount\": 10,\n  \"subCategoryId\": \"507f1f77bcf86cd799439014\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["items"]
+            },
+            "description": "Creates an item under a sub-category. Total amount is auto-calculated (baseAmount - discount)."
+          },
+          "response": [
+            {
+              "name": "Success Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Cappuccino\",\n  \"image\": \"https://example.com/images/cappuccino.jpg\",\n  \"description\": \"Classic Italian coffee with steamed milk foam\",\n  \"taxApplicability\": true,\n  \"tax\": 5,\n  \"baseAmount\": 150,\n  \"discount\": 10,\n  \"subCategoryId\": \"507f1f77bcf86cd799439014\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/items",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["items"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"507f1f77bcf86cd799439015\",\n    \"name\": \"Cappuccino\",\n    \"image\": \"https://example.com/images/cappuccino.jpg\",\n    \"description\": \"Classic Italian coffee with steamed milk foam\",\n    \"taxApplicability\": true,\n    \"tax\": 5,\n    \"baseAmount\": 150,\n    \"discount\": 10,\n    \"totalAmount\": 140,\n    \"subCategoryId\": \"507f1f77bcf86cd799439014\",\n    \"createdAt\": \"2024-01-01T00:00:00.000Z\",\n    \"updatedAt\": \"2024-01-01T00:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Item (under Category)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fresh Orange Juice\",\n  \"image\": \"https://example.com/images/orange-juice.jpg\",\n  \"description\": \"Freshly squeezed orange juice\",\n  \"taxApplicability\": false,\n  \"tax\": 0,\n  \"baseAmount\": 80,\n  \"discount\": 0,\n  \"categoryId\": \"507f1f77bcf86cd799439011\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["items"]
+            },
+            "description": "Creates an item directly under a category (without sub-category)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["items"]
+            },
+            "description": "Retrieves all items across all categories and sub-categories"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Items by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/{{categoryId}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "{{categoryId}}", "items"]
+            },
+            "description": "Get all items under a specific category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Items by Sub-Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/subcategories/{{subCategoryId}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories", "{{subCategoryId}}", "items"]
+            },
+            "description": "Get all items under a specific sub-category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["items", "{{itemId}}"]
+            },
+            "description": "Get a specific item by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/items/Cappuccino",
+              "host": ["{{baseUrl}}"],
+              "path": ["items", "Cappuccino"]
+            },
+            "description": "Get a specific item by its name"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Items by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/items/search/coffee",
+              "host": ["{{baseUrl}}"],
+              "path": ["items", "search", "coffee"]
+            },
+            "description": "Search for items by name (case-insensitive, partial match)"
+          },
+          "response": [
+            {
+              "name": "Success Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/items/search/coffee",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["items", "search", "coffee"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 3,\n  \"data\": [\n    {\n      \"_id\": \"507f1f77bcf86cd799439015\",\n      \"name\": \"Hot Coffee\",\n      \"image\": \"https://example.com/images/hot-coffee.jpg\",\n      \"description\": \"Regular hot coffee\",\n      \"baseAmount\": 80,\n      \"discount\": 0,\n      \"totalAmount\": 80\n    },\n    {\n      \"_id\": \"507f1f77bcf86cd799439016\",\n      \"name\": \"Iced Coffee\",\n      \"image\": \"https://example.com/images/iced-coffee.jpg\",\n      \"description\": \"Chilled coffee with ice\",\n      \"baseAmount\": 90,\n      \"discount\": 5,\n      \"totalAmount\": 85\n    },\n    {\n      \"_id\": \"507f1f77bcf86cd799439017\",\n      \"name\": \"Coffee Latte\",\n      \"image\": \"https://example.com/images/latte.jpg\",\n      \"description\": \"Smooth coffee with milk\",\n      \"baseAmount\": 120,\n      \"discount\": 10,\n      \"totalAmount\": 110\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"baseAmount\": 160,\n  \"discount\": 15,\n  \"description\": \"Premium Italian cappuccino with extra foam\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/items/{{itemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["items", "{{itemId}}"]
+            },
+            "description": "Update an existing item. Total amount is auto-recalculated if baseAmount or discount changes."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Complete Workflow Example",
+      "item": [
+        {
+          "name": "1. Create Category (Beverages)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"categoryId\", jsonData.data._id);",
+                  "    console.log(\"Category ID saved: \" + jsonData.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Beverages\",\n  \"image\": \"https://example.com/images/beverages.jpg\",\n  \"description\": \"All kinds of refreshing drinks\",\n  \"taxApplicability\": true,\n  \"tax\": 5,\n  \"taxType\": \"percentage\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Create Sub-Category (Hot Coffee)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"subCategoryId\", jsonData.data._id);",
+                  "    console.log(\"Sub-Category ID saved: \" + jsonData.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hot Coffee\",\n  \"image\": \"https://example.com/images/hot-coffee.jpg\",\n  \"description\": \"Freshly brewed hot coffee\",\n  \"categoryId\": \"{{categoryId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["subcategories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Create Item (Cappuccino)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"itemId\", jsonData.data._id);",
+                  "    console.log(\"Item ID saved: \" + jsonData.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cappuccino\",\n  \"image\": \"https://example.com/images/cappuccino.jpg\",\n  \"description\": \"Classic Italian cappuccino\",\n  \"taxApplicability\": true,\n  \"tax\": 5,\n  \"baseAmount\": 150,\n  \"discount\": 10,\n  \"subCategoryId\": \"{{subCategoryId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["items"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5. Search Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/items/search/cappuccino",
+              "host": ["{{baseUrl}}"],
+              "path": ["items", "search", "cappuccino"]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Run these requests in order to create a complete menu structure. The Test scripts automatically save IDs to variables for subsequent requests."
+    }
+  ]
+}
